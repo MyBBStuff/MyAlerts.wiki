@@ -7,6 +7,12 @@ Add the following to the bottom:
 `<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.min.js"></script>
 <script type="text/javascript" src="{$mybb->settings['bburl']}/jscripts/myalerts.js"></script>`
 
+# header
+
+Add the following right at the top:
+
+`{{myalertsModal}}`
+
 # header_welcomeblock_member
 
 Add the following wherever the icon should show:
