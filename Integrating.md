@@ -26,7 +26,7 @@ So now your plugin adds alerts when specific actions occur. It's about time we m
 	function fictionalAwards_alerts_output(&$alert)
 	{
 		global $mybb, $lang;
-		if ($alert['type'] == 'fictionalAward' AND $mybb->user['myalerts_settings']['fictionalAward'])
+		if ($alert['alert_type'] == 'fictionalAward' AND $mybb->user['myalerts_settings']['fictionalAward'])
 		{
 			$alert['message'] = $lang->sprintf($lang->fictionalAward_alert, $alert['user'], $awardURL, $alert['dateline']);
 			$alert['rowType'] = 'fictionalAward';
