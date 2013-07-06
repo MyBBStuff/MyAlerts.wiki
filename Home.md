@@ -2,7 +2,7 @@
 
 MyAlerts is a notification system inspired by those found within XenForo and Invision power Board. It notifies your members of certain actions relating to their accounts occurring around the forum with a small alert in the header.
 
-MyAlerts can also be easily extended by other plugin authors wishing to hook into the plugin to add alerts for actions happening within their own plugin. For more details on this, see the [developers documentation](https://github.com/euantorano/MyAlerts/wiki/Developers-documentation).
+MyAlerts can also be easily extended by other plugin authors wishing to hook into the plugin to add alerts for actions happening within their own plugin. For more details on this, see the [developers documentation](https://github.com/euantorano/MyAlerts/wiki/Integrating).
 
 MyAlerts also allows both administrators and users to choose exactly which alerts to receive so your users don't get bogged down by useless alerts they're not interested in and bigger board owners can disable more intensive alert types such as quote alerts.
 
