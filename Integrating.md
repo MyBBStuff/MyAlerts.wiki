@@ -49,6 +49,7 @@ We're nearly done, we should really let users turn off alerts for your plugin th
 
 And that **should** work. This is as yet un-tested though so if the above doesn't work and you manage to find a fix, feel free to open a new issue and I'll try resolve it ASAP!
 
+<a name="functions"/>
 # Work in progress documentation
 # The Alerts class
 
