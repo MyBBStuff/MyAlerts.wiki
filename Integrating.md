@@ -1,4 +1,4 @@
-Whilst building MyAlerts, a key focus has been making it easy for other developers to integrate with the system from their own plugins. In this wiki page I will be outlining some of the key steps. The [list of available functions](https://github.com/euantorano/MyAlerts/wiki/Integrating#functions) contains all the necessary informations about their usage.
+Whilst building MyAlerts, a key focus has been making it easy for other developers to integrate with the system from their own plugins. In this wiki page I will be outlining some of the key steps. The list of available functions at the end of this document contains all the necessary informations about their usage.
 
 ## Adding alerts from your plugin
 
@@ -55,7 +55,7 @@ Adding new alerts from your plugin couldn't be more simple thanks to the **Alert
 
 The following functions are available:
 
-### addAlert($uid, $type, $tid, $from, $content, $forced)
+## addAlert($uid, $type, $tid, $from, $content, $forced)
 
 > **Version introduced** 1.0
 
@@ -87,7 +87,7 @@ This is either a string or an array of data you wish to store as additional info
 
 This is an optional parameter used to know if the alert is either "forced" or not. Forced alerts are delivered despite of the user's settings, "forcing" its view: you can use the "1" value to force your alert. Before being inserted into the database, this parameter is _casted as integer_.
 
-### addMassAlert($uids, $type, $tid, $from, $content, $forced)
+## addMassAlert($uids, $type, $tid, $from, $content, $forced)
 
 > **Version introduced** 1.0
 
@@ -97,7 +97,7 @@ The ```addMassAlert``` function has the same purpose of addAlert function, but i
 
 This is an array of uids of the target users who will receive the alert.
 
-### deleteAlerts($alerts)
+## deleteAlerts($alerts)
 
 > **Version introduced** 1.0
 
@@ -112,7 +112,7 @@ This is an array or a string containing either a list of alerts IDs to delete or
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-### markRead($alerts)
+## markRead($alerts)
 
 > **Version introduced** 1.0
 
@@ -124,7 +124,7 @@ This is an array containing a list of alerts IDs to mark as "read".
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-### getUnreadAlerts()
+## getUnreadAlerts()
 
 > **Version introduced** 1.0
 
@@ -132,7 +132,7 @@ The ```getUnreadAlerts``` function is used to fetch all unread alerts for the cu
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-### getAlerts($start, $limit)
+## getAlerts($start, $limit)
 
 > **Version introduced** 1.0
 
@@ -148,7 +148,7 @@ This is an integer indicating how many alerts should be returned by the function
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-### getNumUnreadAlerts()
+## getNumUnreadAlerts()
 
 > **Version introduced** 1.0
 
@@ -156,7 +156,7 @@ The ```getNumUnreadAlerts``` function is used to fetch just the number of unread
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-### getNumAlerts()
+## getNumAlerts()
 
 > **Version introduced** 1.0
 
