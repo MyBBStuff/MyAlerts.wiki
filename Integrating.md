@@ -1,53 +1,100 @@
 Whilst building MyAlerts, a key focus has been making it easy for other developers to integrate with the system from their own plugins. In this wiki page I will be outlining some of the key steps. The list of available functions at the end of this document contains all the necessary informations about their usage.
 
-## Adding alerts from your plugin
+# Adding an alert from your plugin
 
-Adding new alerts from your plugin couldn't be more simple thanks to the **Alerts** class. Take this snippet as an example - it adds an alert for a user receiving an award from a fictional awards plugin:
+There are formerly 4 steps to create a new alert from your plugin:
+
+## 1. Create an AdminCP setting
+
+First of all you must provide a way for admins to toggle on and off your alert type. Generally this is done adding your setting to the existing MyAlerts group. MyAlerts automatically use it to generate also an UserCP setting to let normal users decide to receive your alert type or not. The following snippet should be used as an example and should be placed within your ```_install``` function:
 
 ```php
-	function fictionalAwards_addAward()
+	// get the gid of the MyAlerts setting group
+	$query = $db->simple_select("settinggroups", "gid", "name='myalerts'");
+	$gid = (int) $db->fetch_field($query, "gid");
+	
+	$settings = array();
+	
+	// build the setting
+	$settings[] = array(
+		"name" => "warn", // the name of your alert. Should be unique
+		"title" => $lang->setting_fictionalPlugin, // the title of your setting
+		"description" => $lang->setting_fictionalPlugin_desc, // the description of your setting
+		"optionscode" => "yesno", // yes/no radio, should be left as is
+		"value" => "1" // enabled by default
+	);
+	
+	$i = 20;
+	foreach($settings as $setting)
 	{
-		global $mybb, $cache, $Alerts;
-
-		if ($mybb->settings['myalerts_enabled'] AND $Alerts instanceof Alerts)
-		{
-			// UID to give alert to, alert type - should be unique - usually the name of your plugin, TID - use only if alert is related to specific thread, Alert from UID - in this case I want users to know who awarded them, Alert content - any specific content you wish to send in the alert
-			$Alerts->addAlert((int) $uid, 'fictionalAward', 0, (int) $mybb->user['uid'], array('awardTitle' => $awardTitle)); 
-		}
+		// add some additional data to every setting and insert it into the database
+		$setting['name'] = "myalerts_alert_".$setting['name'];
+		$setting['disporder'] = $i;
+		$setting['gid'] = $gid;
+		
+		$db->insert_query("settings", $setting);
+		$i++;
 	}
+	
+	// and finally rebuild settings
+	rebuild_settings();
 ```
 
-## Displaying your new alert on the alert listing and dropdown
+## 2. Add your language vars
+
+Moving on, we must load our custom language variables that will be used to generate your alert at a later time. This is as simple as:
+
+```php
+$plugins->add_hook('myalerts_load_lang', 'fictionalPlugin_load_lang');
+function fictionalPlugin_load_lang()
+{
+	global $lang;
+
+	if (!$lang->fictionalPlugin) {
+		$lang->load('fictionalPlugin');
+	}
+}
+```
+
+## 3. Generate the alert
+
+It's time to generate the alert. To do it just use either addAlert or addMassAlert functions. Take this snippet as an example - it adds an alert for a user receiving an award from a fictional awards plugin:
+
+```php
+function fictionalPlugin_addAward()
+{
+	global $mybb, $Alerts;
+
+	if ($mybb->settings['myalerts_enabled'] AND $Alerts instanceof Alerts)
+	{
+		$Alerts->addAlert((int) $uid, 'fictionalAward', 0, (int) $mybb->user['uid'], array('awardTitle' => $awardTitle)); 
+	}
+}
+```
+
+## 4. Displaying your new alert on the alert listing and dropdown
 
 So now your plugin adds alerts when specific actions occur. It's about time we made these alerts display in the alerts listing and dropdown, right?
 
 ```php
-	$plugins->add_hook('myalerts_alerts_output_start', 'fictionalAwards_alerts_output');
-	function fictionalAwards_alerts_output(&$alert)
+	$plugins->add_hook('myalerts_alerts_output_start', 'fictionalPlugin_parse');
+	function fictionalPlugin_parse(&$alert)
 	{
 		global $mybb, $lang;
+		
+		// if the alert type is our custom type and user wants to receive the alert, let it happen
 		if ($alert['alert_type'] == 'fictionalAward' AND $mybb->user['myalerts_settings']['fictionalAward'])
 		{
-			$alert['message'] = $lang->sprintf($lang->fictionalAward_alert, $alert['user'], $awardURL, $alert['dateline']);
+			// $alert['content'] contains all the data passed as "content" in step #3. In this example, $alert['content']['awardTitle'] = $awardTitle.
+			// this is the message that the user will see
+			$alert['message'] = $lang->sprintf($lang->fictionalPlugin_alert, $alert['user'], $alert['content']['awardTitle'], $alert['dateline']);
+			// this is the class used to 
 			$alert['rowType'] = 'fictionalAward';
 		}
 	}
 ```
 
-## Adding alerts settings for your alert
-
-We're nearly done, we should really let users turn off alerts for your plugin though. Thankfully, this is once again fairly easy to do...
-
-```php
-	$plugins->add_hook('myalerts_possible_settings', 'fictionalAwards_alerts_setting');
-	function fictionalAwards_alerts_setting(&$possible_settings)
-	{
-		$possible_settings[] = 'fictionalAward';
-		// And we should add a language variable $lang->myalerts_setting_fictionalAward
-	}
-```
-
-And that **should** work. This is as yet un-tested though so if the above doesn't work and you manage to find a fix, feel free to open a new issue and I'll try resolve it ASAP!
+And we are done. You should now see the alert when somebody fires the action you have built the alert for.
 
 # The Alerts class
 
