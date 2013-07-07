@@ -49,7 +49,6 @@ We're nearly done, we should really let users turn off alerts for your plugin th
 
 And that **should** work. This is as yet un-tested though so if the above doesn't work and you manage to find a fix, feel free to open a new issue and I'll try resolve it ASAP!
 
-# Work in progress documentation
 # The Alerts class
 
 Adding new alerts from your plugin couldn't be more simple thanks to the **Alerts** class. It contains all the functions used to interact with MyAlerts: the class must be required when you want to add an alert for your plugin, using either PHP's ```require_once``` or ```include_once```.
@@ -60,30 +59,107 @@ The following functions are available:
 
 > **Version introduced** 1.0
 
-The addAlert function is used to add an alert to the database, thus to **create a new notification for a target user**. You can pass up to 6 arguments to this function:
+The ```addAlert``` function is used to add an alert to the database, thus to **create a new notification for a target user**. You can pass up to 6 arguments to this function:
 
-#### $uid
+#### (int) $uid
 
-This is the uid of the target user which will receive the alert. Before being inserted into the database, this parameter is _casted as integer_.
+This is the uid of the target user who will receive the alert. Before being inserted into the database, this parameter is _casted as integer_.
 
-#### $type
+#### (mixed) $type
 
 This is the type of the alert, mainly used to identify the alert by an HTML class in the client-side and to prevent multiple alerts to be delivered in certain situations. We recommend to use an unique word to describe your alert, as the core of MyAlerts automatically handles eventual duplicates basing also on the type of the alert.
 
-#### $tid
+#### (int) $tid
 
 This is the tid of the related thread, if this is available. We recommend to store an eventual thread ID, if available, for the reasons explained above. If your alert cannot access a tid, just use "0" for this argument. Before being inserted into the database, this parameter is _casted as integer_.
 
-#### $from
+#### (int) $from
 
 This is the uid of the user who's alerting the target user. For example, if user A is quoting user B, this would be user A and the target user would be user B. Before being inserted into the database, this parameter is _casted as integer_.
 
-#### $content
+#### (mixed) $content
 
 This is either a string or an array of data you wish to store as additional informations related to the alert. For example, if you want to alert an user when he's banned from your board and you wish to include the expiry date, use this field to store the dateline and display it at a later time in the parsing function. We recommend to use arrays for this field, you'll feel more comfortable when using the informations at parsing.
 
-#### $forced
+#### (int) $forced
 
 > **Version introduced** 1.04
 
 This is an optional parameter used to know if the alert is either "forced" or not. Forced alerts are delivered despite of the user's settings, "forcing" its view: you can use the "1" value to force your alert. Before being inserted into the database, this parameter is _casted as integer_.
+
+### addMassAlert($uids, $type, $tid, $from, $content, $forced)
+
+> **Version introduced** 1.0
+
+The ```addMassAlert``` function has the same purpose of addAlert function, but it delivers the same alert to multiple users at once using a single query. You can pass up to 6 arguments to this function which are exactly the same as the ones described above, except for the first one:
+
+#### (array) $uids
+
+This is an array of uids of the target users who will receive the alert.
+
+### deleteAlerts($alerts)
+
+> **Version introduced** 1.0
+
+The ```deleteAlerts``` function is used to delete one or more alerts in the database. It accepts one parameter:
+
+#### (mixed) $alerts
+
+This is an array or a string containing either a list of alerts IDs to delete or two keywords used to delete a massive quantity of alerts at once. You can use the following two keywords:
+
+> **allRead** Deletes all alerts marked as "read", but preserves all other alerts  
+> **allAlerts** Deletes all alerts in the database
+
+**This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
+
+### markRead($alerts)
+
+> **Version introduced** 1.0
+
+The ```markRead``` function is used to mark as "read" one or more alerts. It accepts one parameter:
+
+#### (array) $alerts
+
+This is an array containing a list of alerts IDs to mark as "read".
+
+**This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
+
+### getUnreadAlerts()
+
+> **Version introduced** 1.0
+
+The ```getUnreadAlerts``` function is used to fetch all unread alerts for the currently logged in user.
+
+**This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
+
+### getAlerts($start, $limit)
+
+> **Version introduced** 1.0
+
+The ```getAlerts``` function is used to fetch all alerts for the currently logged in user. It accepts two arguments:
+
+#### (int) $start
+
+This is an integer indicating where to start listing the alerts, primarily used to build multipages of alerts.
+
+#### (int) $limit
+
+This is an integer indicating how many alerts should be returned by the function.
+
+**This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
+
+### getNumUnreadAlerts()
+
+> **Version introduced** 1.0
+
+The ```getNumUnreadAlerts``` function is used to fetch just the number of unread alerts for the currently logged in user.
+
+**This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
+
+### getNumAlerts()
+
+> **Version introduced** 1.0
+
+The ```getNumAlerts``` function is used to fetch just the number of all alerts for the currently logged in user.
+
+**This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
