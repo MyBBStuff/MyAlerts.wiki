@@ -113,10 +113,10 @@ Adding new alerts from your plugin couldn't be more simple thanks to the **Alert
 
 The following functions are available:
 
-addAlert($uid, $type, $tid, $from, $content, $forced)
------------------------------------------------------
+**addAlert(** $uid, $type, $tid, $from, $content, $forced **)**
+-------------------------------------------------------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``addAlert`` function is used to add an alert to the database, thus to **create a new notification for a target user**. You can pass up to 6 arguments to this function:
 
@@ -148,14 +148,14 @@ This is either a string or an array of data you wish to store as additional info
 (int) $forced
 ~~~~~~~~~~~~~
 
-> **Version introduced** 1.04
+   **Version introduced** 1.04
 
 This is an optional parameter used to know if the alert is either "forced" or not. Forced alerts are delivered despite of the user's settings, "forcing" its view: you can use the "1" value to force your alert. Before being inserted into the database, this parameter is _casted as integer_.
 
-addMassAlert($uids, $type, $tid, $from, $content, $forced)
+**addMassAlert(** $uids, $type, $tid, $from, $content, $forced **)**
 ----------------------------------------------------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``addMassAlert`` function has the same purpose of addAlert function, but it delivers the same alert to multiple users at once using a single query. You can pass up to 6 arguments to this function which are exactly the same as the ones described above, except for the first one:
 
@@ -164,10 +164,10 @@ The ``addMassAlert`` function has the same purpose of addAlert function, but it 
 
 This is an array of uids of the target users who will receive the alert.
 
-deleteAlerts($alerts)
+**deleteAlerts(** $alerts **)**
 ---------------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``deleteAlerts`` function is used to delete one or more alerts in the database. It accepts one parameter:
 
@@ -176,15 +176,15 @@ The ``deleteAlerts`` function is used to delete one or more alerts in the databa
 
 This is an array or a string containing either a list of alerts IDs to delete or two keywords used to delete a massive quantity of alerts at once. You can use the following two keywords:
 
-> **allRead** Deletes all alerts marked as "read", but preserves all other alerts  
-> **allAlerts** Deletes all alerts in the database
+   **allRead** Deletes all alerts marked as "read", but preserves all other alerts  
+   **allAlerts** Deletes all alerts in the database
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-markRead($alerts)
+**markRead(** $alerts **)**
 -----------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``markRead`` function is used to mark as "read" one or more alerts. It accepts one parameter:
 
@@ -195,19 +195,19 @@ This is an array containing a list of alerts IDs to mark as "read".
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-getUnreadAlerts()
+**getUnreadAlerts()**
 -----------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``getUnreadAlerts`` function is used to fetch all unread alerts for the currently logged in user.
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-getAlerts($start, $limit)
+**getAlerts(** $start, $limit **)**
 -------------------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``getAlerts`` function is used to fetch all alerts for the currently logged in user. It accepts two arguments:
 
@@ -223,19 +223,19 @@ This is an integer indicating how many alerts should be returned by the function
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-getNumUnreadAlerts()
+**getNumUnreadAlerts()**
 --------------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``getNumUnreadAlerts`` function is used to fetch just the number of unread alerts for the currently logged in user.
 
 **This function is mainly used by the core of MyAlerts which automatically handles its purpose and shouldn't be used by external plugins.**
 
-getNumAlerts()
+**getNumAlerts()**
 --------------
 
-> **Version introduced** 1.0
+   **Version introduced** 1.0
 
 The ``getNumAlerts`` function is used to fetch just the number of all alerts for the currently logged in user.
 
