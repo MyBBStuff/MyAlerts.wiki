@@ -26,7 +26,7 @@ if (class_exists('MybbStuff_MyAlerts_AlertTypeManager')) {
 }
 ```
 
-###Unregistering your alert type:**
+###Unregistering your alert type:
 
 ```php
 if (class_exists('MybbStuff_MyAlerts_AlertTypeManager')) {
