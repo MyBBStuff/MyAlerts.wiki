@@ -1,3 +1,5 @@
+# *MyAlerts 1.x is deprecated. Please use version 2.x with MyBB 1.8*
+
 Whilst building MyAlerts, a key focus has been making it easy for other developers to integrate with the system from their own plugins. In this wiki page I will be outlining some of the key steps. The `list of available functions`__ at the end of this document contains all the necessary informations about their usage.
 
 __ https://github.com/euantorano/MyAlerts/wiki/_preview#wiki-the-alerts-class
