@@ -2,11 +2,7 @@ Several plugins are compatible with MyAlerts in that they provide enhancements t
 
 ## Compatible Plugins
 
-* [Custom Alerts for MyAlerts](https://github.com/MyAlerts/Custom-Alerts-for-MyAlerts) - by [Shade-](https://github.com/Shade-)
-* [MentionMe](https://github.com/WildcardSearch/MentionMe) - by [WildcardSearch](https://github.com/WildcardSearch)
-* [Moderation Alerts Pack](https://github.com/MyAlerts/Moderation-Alerts-Pack) - by [Shade-](https://github.com/Shade-)
-* [MyNetwork Post Reputation](http://resources.xekko.co.uk/mynetwork/features/post-reputation.html) - by [TommM](https://github.com/tommM)
-* [Plugins Alerts Pack](https://github.com/MyAlerts/Plugins-Alerts-Pack) - by [Shade-](https://github.com/Shade-)
+* [Thank You/Like System v1.9.4 + MyAlerts support](http://community.mybb.com/thread-169382.html)
 
 ## Getting added to this list
 
