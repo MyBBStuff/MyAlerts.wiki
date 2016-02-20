@@ -3,6 +3,7 @@ Several plugins are compatible with MyAlerts in that they provide enhancements t
 ## Compatible Plugins
 
 * [Thank You/Like System v1.9.4 + MyAlerts support](http://community.mybb.com/thread-169382.html)
+* [MyBB Wiki](https://github.com/krytic/mybbwiki)
 
 ## Getting added to this list
 
