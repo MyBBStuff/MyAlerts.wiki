@@ -111,7 +111,7 @@ if (class_exists('MybbStuff_MyAlerts_AlertFormatterManager')) {
 	}
 
 	$formatterManager->registerFormatter(
-        new MyCustomAlertFormmatter($mybb, $lang, 'my_alert_type_code');
+        new MyCustomAlertFormmatter($mybb, $lang, 'my_alert_type_code')
     );
 }
 ```
